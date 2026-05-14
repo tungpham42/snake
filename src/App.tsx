@@ -422,9 +422,8 @@ const App: React.FC = () => {
               }}
             >
               <svg
+                className="d-pad-icon"
                 viewBox="0 0 24 24"
-                width="32"
-                height="32"
                 stroke="currentColor"
                 strokeWidth="2"
                 fill="none"
@@ -442,9 +441,8 @@ const App: React.FC = () => {
               }}
             >
               <svg
+                className="d-pad-icon"
                 viewBox="0 0 24 24"
-                width="32"
-                height="32"
                 stroke="currentColor"
                 strokeWidth="2"
                 fill="none"
@@ -462,9 +460,8 @@ const App: React.FC = () => {
               }}
             >
               <svg
+                className="d-pad-icon"
                 viewBox="0 0 24 24"
-                width="32"
-                height="32"
                 stroke="currentColor"
                 strokeWidth="2"
                 fill="none"
@@ -482,9 +479,8 @@ const App: React.FC = () => {
               }}
             >
               <svg
+                className="d-pad-icon"
                 viewBox="0 0 24 24"
-                width="32"
-                height="32"
                 stroke="currentColor"
                 strokeWidth="2"
                 fill="none"

@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Softy Snake",
+  "name": "Softy Snake is a modern take on the classic snake game.",
   "icons": [
     {
       "src": "favicon.ico",

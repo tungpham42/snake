@@ -221,7 +221,7 @@ body,
 /* ---- On-Screen Direction Controls ---- */
 .controls-container {
   width: 100%;
-  flex: 0 1 25vh; /* Dynamically sizes vertically according to the space given by wrapper */
+  flex: 0 1 25vh; /* Large on mobile */
   min-height: 80px;
   display: flex;
   justify-content: center;
@@ -230,7 +230,6 @@ body,
   z-index: 10;
 }
 
-/* Takes up remaining D-pad box space via responsive grid dimensions */
 .d-pad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -238,11 +237,7 @@ body,
   gap: clamp(8px, 1.5vw, 15px);
   width: 100%;
   height: 100%;
-  max-width: clamp(
-    200px,
-    60vw,
-    400px
-  ); /* Limit horizontal stretch but respect remaining heights */
+  max-width: clamp(200px, 60vw, 400px);
   justify-items: stretch;
   align-items: stretch;
 }
@@ -262,6 +257,12 @@ body,
   transition: all 0.1s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* SVG icon sizing */
+.d-pad-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .control-btn.up {
@@ -287,4 +288,40 @@ body,
   color: #fff;
   box-shadow: 0 0 15px var(--neon-blue);
   transform: scale(0.92);
+}
+
+/* --- Media Queries for Desktop / Laptop Screens --- */
+@media (min-width: 768px) {
+  /* Shrink the vertical space the controls take up */
+  .controls-container {
+    flex: 0 1 12vh; /* Significantly smaller vertical footprint */
+    min-height: 80px;
+  }
+
+  /* Restrict the width and gap of the buttons */
+  .d-pad {
+    max-width: 220px;
+    gap: 8px;
+  }
+
+  /* Make icons scale down slightly */
+  .d-pad-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .control-btn {
+    border-radius: 6px; /* Sharper corners for smaller buttons */
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Even smaller on extremely large screens so the board is prioritized */
+  .controls-container {
+    flex: 0 1 80px;
+  }
+
+  .d-pad {
+    max-width: 180px;
+  }
 }
