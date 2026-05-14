@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap");
+
+:root {
+  --neon-blue: #4facfe;
+  --neon-green: #2ed573;
+  --neon-pink: #ff4757;
+  --neon-orange: #ffa502;
+  --bg-dark: #0a0b10;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  font-family: "Orbitron", sans-serif;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: var(--neon-blue);
+  letter-spacing: 2px;
+}
+.logo span {
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.score-readout {
+  color: var(--neon-orange);
+  font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  text-shadow: 0 0 8px var(--neon-orange);
+}
+
+.game-area-wrapper {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+/* Strictly locks into 2/3 ratio and naturally fills the available height/width */
+.game-area {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 2 / 3;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(79, 172, 254, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    border 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(79, 172, 254, 0.1);
+}
+
+.game-area.wall-mode {
+  border: 2px solid var(--neon-pink);
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(255, 71, 87, 0.2);
+}
+
+.svg-board {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Visual Elements */
+.snake-head {
+  fill: var(--neon-blue);
+  filter: url(#neon-glow);
+}
+.snake-body {
+  fill: url(#snake-gradient);
+  opacity: 0.8;
+}
+
+.food-item {
+  fill: var(--neon-pink);
+  filter: drop-shadow(0 0 8px var(--neon-pink));
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    r: 6;
+    opacity: 0.8;
+  }
+  50% {
+    r: 9;
+    opacity: 1;
+  }
+  100% {
+    r: 6;
+    opacity: 0.8;
+  }
+}
+
+/* Glassmorphism UI */
+.glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 11, 16, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.mode-selection-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-family: "Orbitron";
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.neon-blue-btn:hover {
+  background: var(--neon-blue);
+  box-shadow: 0 0 20px var(--neon-blue);
+  color: #000;
+}
+
+.neon-red-btn:hover {
+  background: var(--neon-pink);
+  box-shadow: 0 0 20px var(--neon-pink);
+  color: #000;
+}
+
+.game-footer {
+  width: 100%;
+  max-width: 500px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mode-tag {
+  font-size: 0.8rem;
+  color: #777;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.resign-btn {
+  background: transparent;
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  font-family: "Orbitron";
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.7rem;
+}
+
+.resign-btn:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* ---- On-Screen Direction Controls ---- */
+.controls-container {
+  width: 100%;
+  flex: 0 1 25vh; /* Dynamically sizes vertically according to the space given by wrapper */
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  z-index: 10;
+}
+
+/* Takes up remaining D-pad box space via responsive grid dimensions */
+.d-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(8px, 1.5vw, 15px);
+  width: 100%;
+  height: 100%;
+  max-width: clamp(
+    200px,
+    60vw,
+    400px
+  ); /* Limit horizontal stretch but respect remaining heights */
+  justify-items: stretch;
+  align-items: stretch;
+}
+
+.control-btn {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(79, 172, 254, 0.3);
+  border-radius: 10px;
+  color: var(--neon-blue);
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.control-btn.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.control-btn.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.control-btn.down {
+  grid-column: 2;
+  grid-row: 2;
+}
+.control-btn.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.control-btn:active,
+.control-btn.active {
+  background: var(--neon-blue);
+  color: #fff;
+  box-shadow: 0 0 15px var(--neon-blue);
+  transform: scale(0.92);
+}
